@@ -1,0 +1,16 @@
+print("please enter the following")
+print()
+
+adjective = input("adjective: ")
+animal = input("animal: ")
+verb = input("verb: ")
+exclamation = input("exclamation: ")
+verb_sing = input("verb_sing: ")
+verb_skip = input("verb_skip: ")
+
+print()
+print("Your story is: ")
+print()
+print(f"The other day, I was really in trouble. It all started when I saw a very {adjective} {animal} yell down the hallway. ")
+print(f"{exclamation.capitalize()} I {verb}. But all I could think to do was to {verb_sing} over and over.")
+print(f"Miraculously that caused it to stop, but not before it tried to {verb_skip} right in front of my family. ")
