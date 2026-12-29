@@ -21,7 +21,7 @@ while True:
 
     if choice == "1":
         name = input("What item would you like to add? ")
-        price = (input(f"What is price of '{name}'? "))
+        price = float(input(f"What is the price of '{name}'? "))
         quantity = int(input(f"How many '{name}' would you like to add? "))
 
         item_names.append(name)
@@ -41,14 +41,19 @@ while True:
 
             print()
 
-#option 3 feels a bit too complicated
-    # if choice == "3":
-    #     if len(item_names) == 0:
-    #         print("Your cart is empty. Nothing to remove.\n")
-    #     else: 
-    #         print("The contents of the shopping cart are: ")
+    elif choice == "3":
+        if len(item_names) == 0:
+            print("Your cart is empty. Nothing to remove.\n")
+        else:
+            number = int(input("Which item number would you like to remove? "))
+            if 1 <= number <= len(item_names):
+                removed = item_names.pop(number - 1)
+                item_prices.pop(number - 1)
+                item_quantities.pop(number - 1)
+                print(f"{removed} has been removed.\n")
+            else:
+                print("That item number is not in the cart.\n")
 
-    
     elif choice == "4":
         total = 0
         for i in range(len(item_prices)):
@@ -58,6 +63,7 @@ while True:
 
     elif choice == "5":
         print("Thank you, Goodbye!")
+        break
+
     else:
-        if choice != "1-5":
-            print("Invalid input. Please choose a number from 1-5.\n")
+        print("Invalid input. Please choose a number from 1-5.\n")
