@@ -1,14 +1,17 @@
-price_of_child_meal = float(input("What is the price of a child's meal? "))
-price_of_adult_meal = float(input("What is the price of an adult's meal? "))
+child_price = float(input("What is the price of a child's meal? "))
+adult_price = float(input("What is the price of an adult's meal? "))
+children = int(input("How many children are there? "))
+adults = int(input("How many adults are there? "))
 
-input("How many children are there?" )
-input("How many adults are there? ")
+subtotal = child_price * children + adult_price * adults
+print(f"\nSubtotal: ${subtotal:.2f}")
 
-print("Subtotal: $36.00")
+tax_rate = float(input("\nWhat is the sales tax rate? "))
+sales_tax = subtotal * tax_rate / 100
+total = subtotal + sales_tax
+print(f"Sales Tax: ${sales_tax:.2f}")
+print(f"Total: ${total:.2f}")
 
-input("What is the sales tax rate? ")
-float(input("Sales Tax: $"))
-print("total: $38.16")
-
-input("What is the payment amount? ")
-print("Change:$1.84")
+payment = float(input("\nWhat is the payment amount? "))
+change = payment - total
+print(f"Change: ${change:.2f}")
